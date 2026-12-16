@@ -1,0 +1,23 @@
+{
+  "name": "md2pdf",
+  "displayName": "md2pdf",
+  "version": "1.0.0",
+  "description": "Convert Markdown documents to clean A4 PDFs using the free md2pdf.free MCP server, with 9 document styles, signature lines, fill-in fields, and optional md2sign e-signature handoff.",
+  "author": {
+    "name": "Passgenix",
+    "url": "https://github.com/Passgenix"
+  },
+  "homepage": "https://md2pdf.free/#agents",
+  "repository": "https://github.com/Passgenix/md2pdf-claude-plugin",
+  "privacyPolicyUrl": "https://md2pdf.free/privacy",
+  "license": "MIT",
+  "keywords": [
+    "markdown",
+    "pdf",
+    "md2pdf",
+    "mcp",
+    "document",
+    "e-signature",
+    "md2sign"
+  ]
+}

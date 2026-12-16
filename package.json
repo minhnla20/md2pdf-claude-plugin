@@ -1,0 +1,17 @@
+{
+  "name": "md2pdf-claude-plugin",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Standard Claude Plugin and MCPB Desktop Extension for the md2pdf.free MCP server",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "validate": "node scripts/validate.mjs",
+    "test": "node scripts/test-bridge.mjs",
+    "build": "node scripts/build.mjs",
+    "build:zip": "node scripts/build.mjs --zip-only",
+    "build:mcpb": "node scripts/build.mjs --mcpb-only"
+  }
+}

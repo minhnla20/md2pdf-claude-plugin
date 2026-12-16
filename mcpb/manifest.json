@@ -1,0 +1,84 @@
+{
+  "manifest_version": "0.3",
+  "name": "md2pdf",
+  "display_name": "md2pdf — Markdown to PDF",
+  "version": "1.0.0",
+  "description": "Convert Markdown documents to clean A4 PDFs using the free md2pdf.free MCP server (no sign-up, no API key, 9 document styles, signature lines).",
+  "long_description": "Connects Claude Desktop and MCPB-compatible clients to the hosted md2pdf.free Streamable HTTP MCP server (https://md2pdf.free/mcp) via a zero-dependency local stdio-to-HTTP bridge.\n\nIncludes tools to fetch the Markdown format specification, validate Markdown documents with signature lines and fill-in fields, render A4 PDFs in 9 document styles, and optionally hand off documents for legally binding e-signature via md2sign.",
+  "author": {
+    "name": "Passgenix",
+    "url": "https://github.com/Passgenix"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Passgenix/md2pdf-claude-plugin.git"
+  },
+  "homepage": "https://md2pdf.free/#agents",
+  "documentation": "https://md2pdf.free/llms.txt",
+  "support": "https://github.com/Passgenix/md2pdf-claude-plugin/issues",
+  "icon": "icon.png",
+  "privacy_policies": [
+    "https://md2pdf.free/privacy"
+  ],
+  "license": "MIT",
+  "keywords": [
+    "markdown",
+    "pdf",
+    "md2pdf",
+    "mcp",
+    "document",
+    "e-signature",
+    "md2sign"
+  ],
+  "server": {
+    "type": "node",
+    "entry_point": "server/index.js",
+    "mcp_config": {
+      "command": "node",
+      "args": [
+        "${__dirname}/server/index.js"
+      ],
+      "env": {
+        "MD2PDF_MCP_URL": "${user_config.mcp_url}"
+      }
+    }
+  },
+  "tools": [
+    {
+      "name": "get_markdown_spec",
+      "description": "Get the full markdown format md2pdf accepts: markdown features, signature lines, fill-in fields, styles, and limits."
+    },
+    {
+      "name": "validate_markdown",
+      "description": "Validate a markdown document before making a PDF or sending for e-signature."
+    },
+    {
+      "name": "render_pdf",
+      "description": "Render markdown as a clean A4 PDF in one of 9 document styles."
+    },
+    {
+      "name": "send_for_signature",
+      "description": "Send a markdown document with signature lines to md2sign for e-signature."
+    }
+  ],
+  "compatibility": {
+    "claude_desktop": ">=0.10.0",
+    "platforms": [
+      "darwin",
+      "win32",
+      "linux"
+    ],
+    "runtimes": {
+      "node": ">=18.0.0"
+    }
+  },
+  "user_config": {
+    "mcp_url": {
+      "type": "string",
+      "title": "md2pdf MCP Endpoint URL",
+      "description": "Streamable HTTP MCP endpoint for md2pdf. Leave default unless using a custom deployment.",
+      "default": "https://md2pdf.free/mcp",
+      "required": false
+    }
+  }
+}

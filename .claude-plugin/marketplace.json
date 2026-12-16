@@ -1,0 +1,30 @@
+{
+  "name": "md2pdf-marketplace",
+  "owner": {
+    "name": "Passgenix"
+  },
+  "metadata": {
+    "description": "Claude Plugin marketplace for md2pdf — free Markdown to A4 PDF conversion via https://md2pdf.free/mcp"
+  },
+  "plugins": [
+    {
+      "name": "md2pdf",
+      "source": "./",
+      "description": "Convert Markdown documents to clean A4 PDFs using the free md2pdf.free MCP server, with 9 document styles, signature lines, and fill-in fields.",
+      "version": "1.0.0",
+      "author": {
+        "name": "Passgenix"
+      },
+      "homepage": "https://md2pdf.free/#agents",
+      "repository": "https://github.com/Passgenix/md2pdf-claude-plugin",
+      "license": "MIT",
+      "keywords": [
+        "markdown",
+        "pdf",
+        "md2pdf",
+        "mcp",
+        "document"
+      ]
+    }
+  ]
+}
